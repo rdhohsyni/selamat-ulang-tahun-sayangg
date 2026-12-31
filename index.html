@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet 17th Bilqis (iqiss) 🤍🎀</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffdde1 0%, #fff0f5 40%, #e0c3fc 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: #5c3a4d;
+            position: relative;
+        }
+
+        /* Overlay Emoji Melayang di Latar Belakang */
+        .floating-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .emoji {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            opacity: 0.8;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.25);
+                opacity: 0;
+            }
+        }
+
+        /* Partikel Kembang Api Emoji */
+        .firework-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 24px;
+            user-select: none;
+            will-change: transform, opacity;
+        }
+
+        /* Section Full Layar */
+        .full-screen-section {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 150px 20px;
+        }
+
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 820px;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 40px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 65px rgba(255, 117, 151, 0.3), inset 0 0 0 4px rgba(255, 255, 255, 0.9);
+            border: 3px dashed #ffb3c6;
+            text-align: center;
+        }
+
+        /* Stiker Lucu di Sudut Kartu */
+        .corner-sticker {
+            position: absolute;
+            font-size: 2.3rem;
+            animation: wiggle 2.8s infinite ease-in-out;
+            user-select: none;
+        }
+        .sticker-tl { top: -20px; left: -12px; }
+        .sticker-tr { top: -20px; right: -12px; animation-delay: 0.4s; }
+        .sticker-bl { bottom: -18px; left: -10px; animation-delay: 0.8s; }
+        .sticker-br { bottom: -18px; right: -10px; animation-delay: 1.2s; }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-10deg) scale(1); }
+            50% { transform: rotate(10deg) scale(1.12); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Efek Teks Mengambang Naik Saat Scroll */
+        .float-on-scroll {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+            will-change: transform, opacity;
+        }
+
+        .float-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff85a2, #ff5c8a);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 18px rgba(255, 133, 162, 0.45);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d81b60;
+            margin-bottom: 8px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 0px rgba(255, 224, 233, 0.9);
+        }
+
+        .recipient {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #880e4f;
+            margin-bottom: 22px;
+        }
+
+        /* Pengingat Putar Lagu Lucu */
+        .music-reminder {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.92rem;
+            color: #d81b60;
+            background: rgba(255, 240, 245, 0.92);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 25px;
+            margin-bottom: 12px;
+            border: 1.5px solid #ffccd5;
+            box-shadow: 0 4px 12px rgba(255, 133, 162, 0.14);
+            animation: gentleFloat 1.8s infinite ease-in-out;
+        }
+
+        /* Bingkai Pemutar Lagu Aesthetic */
+        .music-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .music-frame {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            padding: 3px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, #ff85a2, #f3a6d8, #c3b1e1, #ff85a2);
+            background-size: 250% 250%;
+            animation: borderShimmer 5s ease infinite;
+            box-shadow: 0 12px 28px rgba(255, 117, 151, 0.25);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        @keyframes borderShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .music-frame:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 34px rgba(255, 117, 151, 0.35);
+        }
+
+        .music-player {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: linear-gradient(135deg, rgba(255, 250, 252, 0.96), rgba(255, 240, 247, 0.94));
+            border-radius: 25px;
+            padding: 12px 18px;
+        }
+
+        /* Piringan Disc Aesthetic */
+        .disc-vinyl {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: conic-gradient(#ff7597, #ffdde1, #c3b1e1, #ff85a2, #ff7597);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.22);
+            border: 2px solid #ffffff;
+            animation: spinDisc 6s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .music-frame.playing .disc-vinyl {
+            animation-play-state: running;
+        }
+
+        @keyframes spinDisc {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .disc-center {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            color: #d81b60;
+        }
+
+        .music-info {
+            flex: 1;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .music-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #b51753;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .music-status {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #8d6e7f;
+            margin-top: 2px;
+        }
+
+        /* Equalizer Bar Kecil */
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 18px;
+            padding-right: 4px;
+        }
+
+        .eq-bar {
+            width: 3.5px;
+            height: 6px;
+            border-radius: 99px;
+            background: linear-gradient(180deg, #ff5c8a, #c3b1e1);
+            transition: height 0.2s ease;
+        }
+
+        .music-frame.playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s infinite ease-in-out; }
+        .music-frame.playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s infinite ease-in-out 0.15s; }
+        .music-frame.playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s infinite ease-in-out 0.3s; }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 5px; }
+            50% { height: 18px; }
+        }
+
+        /* Kotak Pesan */
+        .message-box {
+            text-align: left;
+            background: rgba(255, 240, 245, 0.85);
+            padding: 30px 28px;
+            border-radius: 28px;
+            border: 2px solid #ffc2d4;
+            border-left: 7px solid #ff7597;
+            margin-bottom: 30px;
+            line-height: 1.9;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.18);
+        }
+
+        .message-box p {
+            margin-bottom: 18px;
+        }
+
+        .message-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .confession-box {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 32px 30px;
+            border-radius: 28px;
+            border: 3px dotted #ff85a2;
+            margin-bottom: 30px;
+            line-height: 1.9;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.2);
+        }
+
+        .confession-box p {
+            margin-bottom: 18px;
+        }
+
+        .confession-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-question {
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            color: #c2185b;
+            font-size: 1.22rem;
+            background: linear-gradient(135deg, #fff0f5, #fce4ec);
+            padding: 20px 22px;
+            border-radius: 22px;
+            border: 2px solid #ffb3c6;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+
+        .sender {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            color: #d81b60;
+            font-size: 1.25rem;
+            margin-bottom: 26px;
+        }
+
+        /* Area Tombol Pindah-Pindah */
+        .chase-area {
+            position: relative;
+            width: 100%;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        /* Tombol Utama & Navigasi */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ff7597, #ff4081);
+            color: white;
+            text-decoration: none;
+            padding: 17px 34px;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 1.15rem;
+            box-shadow: 0 12px 28px rgba(255, 64, 129, 0.38);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+            cursor: pointer;
+            border: 3px solid white;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 16px 34px rgba(255, 64, 129, 0.5);
+        }
+
+        .btn-tease {
+            font-size: 1.08rem;
+            background: linear-gradient(135deg, #ff5c8a, #e91e63);
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Grup Tombol Jawaban WA di Tahap 2 */
+        .wa-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, #ff4081, #e91e63);
+        }
+
+        .btn-think {
+            background: linear-gradient(135deg, #ba68c8, #9c27b0);
+            font-size: 1.02rem;
+            padding: 14px 28px;
+        }
+
+        .btn-back {
+            margin-top: 22px;
+            background: transparent;
+            border: 2px solid #ff85a2;
+            color: #d81b60;
+            padding: 9px 22px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 133, 162, 0.15);
+        }
+
+        .scroll-hint {
+            margin-top: 20px;
+            font-size: 0.86rem;
+            color: #9e7b8e;
+            font-style: italic;
+            animation: gentleFloat 2.2s infinite ease-in-out;
+        }
+
+        @media (max-width: 600px) {
+            .full-screen-section {
+                padding: 40px 14px 100px 14px;
+            }
+            .card-container {
+                padding: 36px 20px;
+                border-radius: 30px;
+            }
+            .corner-sticker {
+                font-size: 1.8rem;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            .message-box, .confession-box {
+                padding: 20px 18px;
+                font-size: 0.97rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container Emoji Overlay Latar Belakang -->
+    <div class="floating-overlay" id="emojiContainer"></div>
+
+    <!-- Elemen Audio untuk Kedua Lagu -->
+    <audio id="audioStage1" loop>
+        <source src="monokrom-tulus.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="audioStage2" loop>
+        <source src="until-i-found-you.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- TAHAP 1: UCAPAN ULANG TAHUN KE-17 -->
+    <section class="full-screen-section" id="stage1">
+        <div class="card-container">
+            <span class="corner-sticker sticker-tl">🎀</span>
+            <span class="corner-sticker sticker-tr">🧸</span>
+            <span class="corner-sticker sticker-bl">🌸</span>
+            <span class="corner-sticker sticker-br">🎂</span>
+
+            <div class="date-badge float-on-scroll" data-parallax="0.12">31 Desember 2026 • Sweet 17th ✨</div>
+            
+            <h1 class="float-on-scroll" data-parallax="0.18">Happy Sweet Seventeen!</h1>
+            <div class="recipient float-on-scroll" data-parallax="0.15">Untuk: Bilqis Maulika Asaid (iqiss) 🌸🐱</div>
+
+            <!-- Pemutar Lagu Tahap 1 -->
+            <div class="music-wrap float-on-scroll" data-parallax="0.10">
+                <div class="music-reminder">👉 Putar lagunya dulu ya sayang 🎵✨</div>
+                <div class="music-frame" id="frame1" onclick="toggleAudio('audioStage1', 'status1', 'frame1')">
+                    <div class="music-player">
+                        <div class="disc-vinyl">
+                            <div class="disc-center">♥</div>
+                        </div>
+                        <div class="music-info">
+                            <div class="music-title">Monokrom - Tulus</div>
+                            <div class="music-status" id="status1">Klik di sini untuk Putar / Jeda</div>
+                        </div>
+                        <div class="equalizer">
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="message-box">
+                <p class="float-on-scroll" data-parallax="0.06">
+                    Haii iqiss!! 🐻💖 Selamat ulang tahun yang ke-17 yaa! Nggak kerasa banget waktu cepat berlalu, dan hari ini tepatnya di penghujung tahun 31 Desember 2026, kamu resmi masuk ke babak baru yang katanya paling seru dan paling berkesan dalam hidup: masa Sweet Seventeen! 🎂✨
+                </p>
+                <p class="float-on-scroll" data-parallax="0.09">
+                    Di umur yang ke-17 ini, aku mau doain semua hal baik yang paling pantas kamu dapatkan. Semoga iqiss selalu diberi kesehatan yang prima, panjang umur, dan rezeki yang lancar terus. Semoga hari-hari kamu ke depannya selalu dipenuhi dengan tawa, dikelilingi orang-orang yang tulus sayang sama kamu, dan dijauhkan dari segala hal yang bikin sedih atau pusing. 🌷🤍
+                </p>
+                <p class="float-on-scroll" data-parallax="0.12">
+                    Semoga setiap mimpi, cita-cita, dan rencana besar yang sedang kamu perjuangkan bisa tercapai satu per satu dengan jalan yang dimudahkan. Kalau nanti di perjalanan menuju dewasa ada hari-hari yang terasa berat atau melelahkan, ingat ya kalau kamu nggak sendirian dan kamu sudah hebat banget sampai di titik ini. 🥹🌟
+                </p>
+                <p class="float-on-scroll" data-parallax="0.15">
+                    Terima kasih sudah lahir ke dunia, terima kasih sudah tumbuh jadi pribadi yang begitu ceria, hangat, manis, dan selalu punya cara sendiri buat bikin suasana jadi lebih hidup. Jangan pernah berubah menjadi orang lain, tetap jadi iqiss yang apa adanya ya! 🎀💐
+                </p>
+                <p class="float-on-scroll" data-parallax="0.18">
+                    Sekali lagi, selamat ulang tahun ke-17 Bilqis Maulika Asaid! Nikmati hari spesialmu hari ini dengan senyuman paling lebar ya! Oh iya, di bawah ini ada satu halaman rahasia yang cuma buat kamu... siap-siap ngejar tombolnya dan lihat kembang apinya yaa! 🤭💌
+                </p>
+            </div>
+
+            <div class="sender float-on-scroll" data-parallax="0.16">— Dari idoyy 🐾💖</div>
+
+            <div class="chase-area float-on-scroll" data-parallax="0.10" id="chaseArea">
+                <button class="btn-primary" id="mainStageBtn" onclick="handleMainButtonClick(event)">
+                    KLIK INI SAYANGGG💖
+                </button>
+                <button class="btn-primary btn-tease hidden" id="teaseRevealBtn" onclick="triggerFireworksAndGo(event)">
+                    hahaha, disini sayang
+                </button>
+            </div>
+
+            <div class="scroll-hint">⬇️ Scroll ke bawah perlahan untuk melihat teks mengambang naik ⬆️</div>
+        </div>
+    </section>
+
+    <!-- TAHAP 2: SURAT PERNYATAAN CINTA -->
+    <section class="full-screen-section hidden" id="stage2">
+        <div class="card-container">
+            <span class="corner-sticker sticker-tl">💌</span>
+            <span class="corner-sticker sticker-tr">🌷</span>
+            <span class="corner-sticker sticker-bl">🐰</span>
+            <span class="corner-sticker sticker-br">💖</span>
+
+            <div class="date-badge float-on-scroll" data-parallax="0.12">Surat Rahasia Dari Hati idoyy 💗</div>
+            
+            <h1 class="float-on-scroll" data-parallax="0.18">Jujur Dari Hati...</h1>
+            <div class="recipient float-on-scroll" data-parallax="0.15">Untuk: Bilqis Maulika Asaid (iqiss) 🌷</div>
+
+            <!-- Pemutar Lagu Tahap 2 -->
+            <div class="music-wrap float-on-scroll" data-parallax="0.10">
+                <div class="music-reminder">👉 Putar lagunya dulu ya sayang 🎶💗</div>
+                <div class="music-frame" id="frame2" onclick="toggleAudio('audioStage2', 'status2', 'frame2')">
+                    <div class="music-player">
+                        <div class="disc-vinyl">
+                            <div class="disc-center">♪</div>
+                        </div>
+                        <div class="music-info">
+                            <div class="music-title">Until I Found You - Stephen Sanchez</div>
+                            <div class="music-status" id="status2">Klik di sini untuk Putar / Jeda</div>
+                        </div>
+                        <div class="equalizer">
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="confession-box">
+                <p class="float-on-scroll" data-parallax="0.06">
+                    Hai lagi, iqiss... 🥰 Maaf ya kalau sebelumnya aku cuma berani nyimpen ini semua di dalam hati dan nunggu momen yang tepat buat ngomong. Mumpung hari ini adalah hari paling spesial buat kamu—ulang tahun ke-17 sekaligus hari terakhir di tahun 2026—aku nggak mau menutup tahun ini dengan sebuah penyesalan karena nggak berani jujur sama perasaanku sendiri. 💌
+                </p>
+                <p class="float-on-scroll" data-parallax="0.09">
+                    Sebenarnya, sejak lama aku selalu memperhatikan betapa mudahnya kamu bikin hari-hariku yang tadinya biasa aja jadi terasa jauh lebih berwarna. Entah kenapa, hal-hal kecil kayak notifikasi pesan dari kamu, cerita random kamu, atau sekadar lihat kamu ketawa selalu punya efek tenang yang nggak bisa aku temuin di tempat lain. 🤍✨
+                </p>
+                <p class="float-on-scroll" data-parallax="0.12">
+                    Aku suka cara kamu bersikap, aku suka kebaikan hati kamu, dan aku nyaman banget tiap kali ngobrol atau bareng kamu. Pelan-pelan, tanpa aku sadari, kamu bukan lagi sekadar seseorang yang aku kenal—tapi jadi seseorang yang paling aku pedulikan dan paling sering muncul di pikiranku setiap hari. 🥺🌷
+                </p>
+                <p class="float-on-scroll" data-parallax="0.15">
+                    Aku nggak bisa janji kalau hari-hari kita ke depan bakal selalu sempurna tanpa masalah. Tapi satu hal yang pasti, aku ingin berusaha jadi orang yang selalu ada buat kamu: buat dengerin semua cerita dan keluh kesah kamu, buat nemenin kamu merayakan setiap pencapaian kecil maupun besar, dan buat terus belajar jadi pribadi yang lebih baik di samping kamu. 🐻💕
+                </p>
+                <p class="float-on-scroll highlight-question" data-parallax="0.18">
+                    Bilqis Maulika Asaid, di hari ulang tahunmu yang ke-17 ini...<br>
+                    Aku sayang sama kamu, dan maukah kamu menjadi pacarku serta menulis cerita baru di tahun 2027 bersamaku? 🌹💖
+                </p>
+            </div>
+
+            <div class="sender float-on-scroll" data-parallax="0.14">— Dengan tulus, idoyy 💌</div>
+
+            <!-- Tombol Jawaban Langsung ke WhatsApp -->
+            <div class="wa-group">
+                <a 
+                    href="https://wa.me/62895622401923?text=Hai%20idoyy!%20Aku%20sudah%20baca%20semua%20suratnya%20dari%20awal%20sampai%20akhir.%20Terima%20kasih%20banyak%20ya!%20Jawabanku:%20Iya,%20aku%20mau%20jadi%20pacarmu%20%F0%9F%92%96" 
+                    target="_blank" 
+                    class="btn-primary btn-accept float-on-scroll" 
+                    data-parallax="0.09"
+                >
+                    💖 Iya, Aku Mau! (Balas WA)
+                </a>
+                <a 
+                    href="https://wa.me/62895622401923?text=Hai%20idoyy!%20Aku%20sudah%20baca%20suratnya.%20Terima%20kasih%20banyak%20udah%20jujur%20ya,%20boleh%20kita%20ngobrol%20dulu%20pelan-pelan%3F%20%F0%9F%98%8A" 
+                    target="_blank" 
+                    class="btn-primary btn-think float-on-scroll" 
+                    data-parallax="0.09"
+                >
+                    🌷 Kita Ngobrol Dulu Ya (Balas WA)
+                </a>
+            </div>
+
+            <button class="btn-back float-on-scroll" data-parallax="0.08" onclick="goToStage1()">
+                ← Kembali ke Ucapan Sweet 17th
+            </button>
+
+            <div class="scroll-hint">⬇️ Scroll ke bawah perlahan untuk melihat teks mengambang naik ⬆️</div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Overlay Emoji Bunga & Love Melayang di Latar Belakang
+        const emojiContainer = document.getElementById('emojiContainer');
+        const bgEmojis = ['🌸', '🌷', '🌹', '💐', '🌺', '💖', '💗', '💕', '🤍', '✨', '🥰', '🎀', '🐻', '🐱'];
+
+        function createBgEmoji() {
+            const el = document.createElement('div');
+            el.classList.add('emoji');
+            el.innerText = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 18) + 'px';
+            const duration = Math.random() * 5 + 5;
+            el.style.animationDuration = duration + 's';
+            emojiContainer.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000);
+        }
+        setInterval(createBgEmoji, 300);
+
+        // 2. Logika Tombol Pindah-Pindah (3x Tekan) + Tombol Baru "hahaha, disini sayang"
+        let buttonPressCount = 0;
+        const mainBtn = document.getElementById('mainStageBtn');
+        const teaseBtn = document.getElementById('teaseRevealBtn');
+        const chaseArea = document.getElementById('chaseArea');
+
+        function moveButtonRandomly() {
+            const areaRect = chaseArea.getBoundingClientRect();
+            const btnWidth = mainBtn.offsetWidth || 260;
+            const maxOffsetX = Math.max(40, (areaRect.width - btnWidth) / 2);
+            const randomX = (Math.random() * 2 - 1) * maxOffsetX;
+            const randomY = (Math.random() * 2 - 1) * 35;
+
+            mainBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function handleMainButtonClick(event) {
+            event.preventDefault();
+            buttonPressCount++;
+
+            if (buttonPressCount < 3) {
+                moveButtonRandomly();
+            } else {
+                mainBtn.style.transform = 'translate(0px, 0px)';
+                teaseBtn.classList.remove('hidden');
+            }
+        }
+
+        // 3. Efek Ledakan Kembang Api Emoji Bunga & Love
+        const burstEmojis = ['💖', '💗', '💓', '💕', '💘', '🌸', '🌷', '🌹', '🌺', '💐', '✨', '🎉', '🥰', '❤️', '🎀'];
+
+        function launchFireworkBurst(originX, originY, count = 45) {
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.classList.add('firework-emoji');
+                p.innerText = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+                p.style.left = originX + 'px';
+                p.style.top = originY + 'px';
+                p.style.fontSize = (Math.random() * 22 + 18) + 'px';
+                document.body.appendChild(p);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 260 + 90;
+                const dx = Math.cos(angle) * velocity;
+                const dy = Math.sin(angle) * velocity - 80;
+                const rotation = (Math.random() - 0.5) * 720;
+                const duration = Math.random() * 900 + 900;
+
+                p.animate([
+                    { transform: 'translate(-50%, -50%) scale(0.3) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${dx * 0.7}px), calc(-50% + ${dy * 0.7}px)) scale(1.25) rotate(${rotation * 0.6}deg)`, opacity: 1, offset: 0.55 },
+                    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 160}px)) scale(0.6) rotate(${rotation}deg)`, opacity: 0 }
+                ], {
+                    duration: duration,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                });
+
+                setTimeout(() => p.remove(), duration);
+            }
+        }
+
+        function triggerFireworksAndGo(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            launchFireworkBurst(centerX, centerY, 55);
+            setTimeout(() => launchFireworkBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 35), 180);
+            setTimeout(() => launchFireworkBurst(window.innerWidth * 0.75, window.innerHeight * 0.3, 35), 320);
+            setTimeout(() => launchFireworkBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 45), 480);
+
+            setTimeout(() => {
+                goToStage2();
+            }, 650);
+        }
+
+        // 4. Animasi Muncul & Bergerak Naik Saat Di-Scroll ke Bawah
+        const scrollElements = document.querySelectorAll('.float-on-scroll');
+
+        function revealOnScroll() {
+            const windowHeight = window.innerHeight;
+            scrollElements.forEach((el, index) => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 40) {
+                    setTimeout(() => {
+                        el.classList.add('visible');
+                    }, (index % 4) * 85);
+                }
+            });
+        }
+
+        function parallaxOnScroll() {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.float-on-scroll.visible').forEach(el => {
+                const speed = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+                const moveUp = -(scrolled * speed);
+                el.style.transform = `translateY(${moveUp}px)`;
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            revealOnScroll();
+            parallaxOnScroll();
+        });
+
+        window.addEventListener('load', revealOnScroll);
+
+        // 5. Kontrol Audio & Animasi Bingkai Lagu
+        const audio1 = document.getElementById('audioStage1');
+        const audio2 = document.getElementById('audioStage2');
+        const frame1 = document.getElementById('frame1');
+        const frame2 = document.getElementById('frame2');
+
+        function toggleAudio(audioId, statusId, frameId) {
+            const audio = document.getElementById(audioId);
+            const status = document.getElementById(statusId);
+            const frame = document.getElementById(frameId);
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    status.innerText = 'Sedang diputar... (Klik untuk Jeda)';
+                    frame.classList.add('playing');
+                }).catch(() => {
+                    status.innerText = 'File MP3 belum ditemukan di folder';
+                    frame.classList.remove('playing');
+                });
+            } else {
+                audio.pause();
+                status.innerText = 'Dijeda (Klik untuk Putar)';
+                frame.classList.remove('playing');
+            }
+        }
+
+        // 6. Navigasi Antar Tahap
+        function goToStage2() {
+            document.getElementById('stage1').classList.add('hidden');
+            document.getElementById('stage2').classList.remove('hidden');
+            audio1.pause();
+            audio1.currentTime = 0;
+            frame1.classList.remove('playing');
+            document.getElementById('status1').innerText = 'Klik di sini untuk Putar / Jeda';
+
+            audio2.play().then(() => {
+                document.getElementById('status2').innerText = 'Sedang diputar... (Klik untuk Jeda)';
+                frame2.classList.add('playing');
+            }).catch(() => {
+                document.getElementById('status2').innerText = 'Klik di sini untuk Putar / Jeda';
+                frame2.classList.remove('playing');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                revealOnScroll();
+                parallaxOnScroll();
+            }, 100);
+        }
+
+        function goToStage1() {
+            document.getElementById('stage2').classList.add('hidden');
+            document.getElementById('stage1').classList.remove('hidden');
+            buttonPressCount = 0;
+            mainBtn.style.transform = 'translate(0px, 0px)';
+            teaseBtn.classList.add('hidden');
+
+            audio2.pause();
+            audio2.currentTime = 0;
+            frame2.classList.remove('playing');
+            document.getElementById('status2').innerText = 'Klik di sini untuk Putar / Jeda';
+
+            audio1.play().then(() => {
+                document.getElementById('status1').innerText = 'Sedang diputar... (Klik untuk Jeda)';
+                frame1.classList.add('playing');
+            }).catch(() => {
+                document.getElementById('status1').innerText = 'Klik di sini untuk Putar / Jeda';
+                frame1.classList.remove('playing');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                revealOnScroll();
+                parallaxOnScroll();
+            }, 100);
+        }
+    </script>
+</body>
+</html>
